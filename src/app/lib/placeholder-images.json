@@ -1,0 +1,41 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "compute-service",
+      "description": "Powerful cloud compute instances",
+      "imageUrl": "https://picsum.photos/seed/compute/800/600",
+      "imageHint": "server farm cloud"
+    },
+    {
+      "id": "storage-service",
+      "description": "Scalable object storage",
+      "imageUrl": "https://picsum.photos/seed/storage/800/600",
+      "imageHint": "data center storage"
+    },
+    {
+      "id": "ai-service",
+      "description": "Managed AI and ML workloads",
+      "imageUrl": "https://picsum.photos/seed/ai/800/600",
+      "imageHint": "artificial intelligence neural"
+    },
+    {
+      "id": "logo-acme",
+      "description": "Acme Corp Logo",
+      "imageUrl": "https://picsum.photos/seed/acme/200/100",
+      "imageHint": "corporate logo"
+    },
+    {
+      "id": "logo-globex",
+      "description": "Globex Corp Logo",
+      "imageUrl": "https://picsum.photos/seed/globex/200/100",
+      "imageHint": "tech logo"
+    },
+    {
+      "id": "logo-soylent",
+      "description": "Soylent Corp Logo",
+      "imageUrl": "https://picsum.photos/seed/soylent/200/100",
+      "imageHint": "company logo"
+    }
+  ]
+}
