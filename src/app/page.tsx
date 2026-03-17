@@ -5,12 +5,10 @@ import Image from 'next/image';
 import { ThreeGlobeBanner } from '@/components/ThreeGlobeBanner';
 import { ConsultationForm } from '@/components/ConsultationForm';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { 
   Cloud, 
-  Cpu, 
-  Database, 
   Globe, 
   ArrowRight, 
   MessageSquare,
@@ -24,9 +22,10 @@ import {
   ImageIcon,
   Mic,
   BarChart3,
-  RefreshCcw
+  RefreshCcw,
+  ShieldCheck,
+  Cpu
 } from 'lucide-react';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
 
 const ecosystemServices = [
@@ -105,6 +104,33 @@ const aiFeatures = [
   }
 ];
 
+const hubFeatures = [
+  {
+    title: 'Ultrafast Response Rate',
+    description: 'Get instant responses, whether you\'re generating content, images, etc.',
+    icon: <Zap className="w-10 h-10 text-blue-500" />,
+    className: "lg:col-start-1 lg:row-start-1"
+  },
+  {
+    title: 'Powered by Vitel AI',
+    description: 'Leverage the cutting-edge power of our advanced models for all your tasks.',
+    icon: <div className="text-4xl font-bold text-blue-600">4.0</div>,
+    className: "lg:col-start-3 lg:row-start-1"
+  },
+  {
+    title: 'Always Learning',
+    description: 'Continuous evolving to deliver better outputs through machine learning.',
+    icon: <Sparkles className="w-10 h-10 text-indigo-500" />,
+    className: "lg:col-start-1 lg:row-start-3"
+  },
+  {
+    title: 'Secure and Reliable',
+    description: 'Built with robust and advanced security measures for enterprise protection.',
+    icon: <ShieldCheck className="w-10 h-10 text-emerald-500" />,
+    className: "lg:col-start-3 lg:row-start-3"
+  }
+];
+
 export default function LandingPage() {
   const [scrollPos, setScrollPos] = useState(0);
 
@@ -134,6 +160,7 @@ export default function LandingPage() {
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
           <a href="#ecosystem" className="hover:text-primary transition-colors font-semibold">Ecosystem</a>
           <a href="#ai-powerhouse" className="hover:text-primary transition-colors font-semibold">AI Solutions</a>
+          <a href="#connectivity" className="hover:text-primary transition-colors font-semibold">Intelligence</a>
           <a href="#consultation" className="hover:text-primary transition-colors font-semibold">Solutions</a>
         </nav>
         <Button variant="default" className="font-headline font-bold" asChild>
@@ -165,7 +192,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Ecosystem Section - Where the globe settles */}
+      {/* Ecosystem Section - Globe settles here */}
       <section id="ecosystem" className="relative h-[150vh] flex flex-col items-center py-32 px-6 overflow-hidden">
         <div className="sticky top-32 max-w-7xl w-full relative z-10 flex flex-col">
           <div className={cn(
@@ -218,7 +245,6 @@ export default function LandingPage() {
       {/* AI Powerhouse Section - Sticky Left Column */}
       <section id="ai-powerhouse" className="py-24 px-6 bg-slate-50/30">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 relative">
-          {/* Left Side: Sticky Content */}
           <div className="lg:sticky lg:top-32 h-fit space-y-8">
             <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
               <Sparkles className="w-6 h-6 text-primary" />
@@ -236,7 +262,6 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Right Side: Scrollable Cards */}
           <div className="space-y-8">
             {aiFeatures.map((feature, i) => (
               <Card key={i} className="glass-card border-none shadow-2xl shadow-black/5 overflow-hidden group hover:scale-[1.02] transition-all duration-500">
@@ -272,6 +297,80 @@ export default function LandingPage() {
                   </div>
                 </CardContent>
               </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Feature Connectivity Hub Section */}
+      <section id="connectivity" className="py-32 px-6 bg-white overflow-hidden">
+        <div className="max-w-7xl mx-auto relative min-h-[800px]">
+          {/* SVG Connecting Lines Background */}
+          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+            {/* Top Left Line */}
+            <path d="M600 400C500 400 350 350 300 150" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
+            <path d="M600 400C500 400 350 350 300 150" stroke="url(#lineGradient1)" strokeWidth="2" />
+            {/* Top Right Line */}
+            <path d="M600 400C700 400 850 350 900 150" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
+            <path d="M600 400C700 400 850 350 900 150" stroke="url(#lineGradient2)" strokeWidth="2" />
+            {/* Bottom Left Line */}
+            <path d="M600 400C500 400 350 450 300 650" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
+            <path d="M600 400C500 400 350 450 300 650" stroke="url(#lineGradient3)" strokeWidth="2" />
+            {/* Bottom Right Line */}
+            <path d="M600 400C700 400 850 450 900 650" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
+            <path d="M600 400C700 400 850 450 900 650" stroke="url(#lineGradient4)" strokeWidth="2" />
+            
+            <defs>
+              <linearGradient id="lineGradient1" x1="600" y1="400" x2="300" y2="150" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#3b82f6" stopOpacity="0.2" />
+                <stop offset="1" stopColor="#3b82f6" stopOpacity="0.8" />
+              </linearGradient>
+              <linearGradient id="lineGradient2" x1="600" y1="400" x2="900" y2="150" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#3b82f6" stopOpacity="0.2" />
+                <stop offset="1" stopColor="#3b82f6" stopOpacity="0.8" />
+              </linearGradient>
+              <linearGradient id="lineGradient3" x1="600" y1="400" x2="300" y2="650" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#3b82f6" stopOpacity="0.2" />
+                <stop offset="1" stopColor="#3b82f6" stopOpacity="0.8" />
+              </linearGradient>
+              <linearGradient id="lineGradient4" x1="600" y1="400" x2="900" y2="650" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#3b82f6" stopOpacity="0.2" />
+                <stop offset="1" stopColor="#3b82f6" stopOpacity="0.8" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          {/* Central Hub Orb */}
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+            <div className="w-32 h-32 bg-white rounded-[2rem] shadow-2xl flex items-center justify-center p-2 relative group">
+              <div className="absolute inset-0 bg-blue-500/20 blur-3xl group-hover:bg-blue-500/30 transition-all duration-500 rounded-full" />
+              <div className="w-full h-full rounded-[1.5rem] bg-gradient-to-br from-blue-400 to-indigo-600 shadow-inner flex items-center justify-center relative overflow-hidden">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.4),transparent)]" />
+                <div className="w-16 h-16 bg-white/20 rounded-full blur-xl animate-pulse" />
+              </div>
+            </div>
+          </div>
+
+          {/* Hub Feature Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-32 w-full relative z-10 pt-10">
+            {hubFeatures.map((feature, i) => (
+              <div key={i} className={cn("flex justify-center items-center", feature.className)}>
+                <Card className="glass-card w-full max-w-sm rounded-[2rem] border-none shadow-[0_20px_50px_rgba(0,0,0,0.05)] overflow-hidden hover:scale-[1.03] transition-transform duration-500">
+                  <CardContent className="p-8 pt-10 space-y-6 text-center">
+                    <div className="w-20 h-20 mx-auto bg-slate-50 rounded-3xl shadow-sm border border-black/5 flex items-center justify-center group-hover:rotate-6 transition-transform">
+                      {feature.icon}
+                    </div>
+                    <div className="space-y-3">
+                      <h3 className="text-2xl font-headline font-bold text-foreground leading-tight">
+                        {feature.title}
+                      </h3>
+                      <p className="text-muted-foreground font-medium text-sm leading-relaxed">
+                        {feature.description}
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
             ))}
           </div>
         </div>

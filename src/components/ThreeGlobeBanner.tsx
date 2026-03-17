@@ -18,7 +18,6 @@ const productData: ProductPoint[] = [
 
 export const ThreeGlobeBanner: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const scrollY = useRef(0);
   const transitionProgress = useRef(0);
   const visibilityProgress = useRef(1);
 
@@ -44,7 +43,7 @@ export const ThreeGlobeBanner: React.FC = () => {
       color: 0x2563EB,
       wireframe: true,
       transparent: true,
-      opacity: 0.1,
+      opacity: 0.15,
     });
     const globe = new THREE.Mesh(geometry, material);
     globeGroup.add(globe);
@@ -53,7 +52,7 @@ export const ThreeGlobeBanner: React.FC = () => {
     const coreMat = new THREE.MeshBasicMaterial({
       color: 0x2563EB,
       transparent: true,
-      opacity: 0.03,
+      opacity: 0.05,
     });
     const core = new THREE.Mesh(coreGeo, coreMat);
     globeGroup.add(core);
@@ -67,11 +66,11 @@ export const ThreeGlobeBanner: React.FC = () => {
     
     productData.forEach((product, i) => {
       // 1. Anchor Point (Small glowing nodes)
-      const pGeo = new THREE.SphereGeometry(0.08, 16, 16);
+      const pGeo = new THREE.SphereGeometry(0.1, 16, 16);
       const pMat = new THREE.MeshStandardMaterial({ 
         color: product.color, 
         emissive: product.color, 
-        emissiveIntensity: 2,
+        emissiveIntensity: 3,
       });
       const pMesh = new THREE.Mesh(pGeo, pMat);
       pMesh.scale.set(0, 0, 0);
@@ -79,23 +78,18 @@ export const ThreeGlobeBanner: React.FC = () => {
       ecosystemGroup.add(pMesh);
 
       // 2. Connecting Line (Bezier curve)
-      const curve = new THREE.QuadraticBezierCurve3(
-        new THREE.Vector3(0, 0, 0),
-        new THREE.Vector3(0, 0, 0),
-        new THREE.Vector3(0, 0, 0)
-      );
       const lineGeo = new THREE.BufferGeometry();
       const lineMat = new THREE.LineBasicMaterial({ 
         color: product.color, 
         transparent: true, 
-        opacity: 0.15 
+        opacity: 0.2 
       });
       const line = new THREE.Line(lineGeo, lineMat);
       lines.push(line);
       ecosystemGroup.add(line);
 
-      // 3. Shining Pulse (Visual "data" packet)
-      const pulseGeo = new THREE.SphereGeometry(0.03, 8, 8);
+      // 3. Shining Pulse (Visual "data" packet) - Continuous loop
+      const pulseGeo = new THREE.SphereGeometry(0.05, 8, 8);
       const pulseMat = new THREE.MeshBasicMaterial({ 
         color: 0xffffff,
         transparent: true,
@@ -106,23 +100,22 @@ export const ThreeGlobeBanner: React.FC = () => {
       pulses.push({ 
         mesh: pulseMesh, 
         progress: Math.random(), 
-        speed: 0.003 + Math.random() * 0.002 
+        speed: 0.005 + Math.random() * 0.003 
       });
       ecosystemGroup.add(pulseMesh);
     });
     scene.add(ecosystemGroup);
 
-    const ambientLight = new THREE.AmbientLight(0xFFFFFF, 1);
+    const ambientLight = new THREE.AmbientLight(0xFFFFFF, 1.2);
     scene.add(ambientLight);
 
-    const pointLight = new THREE.PointLight(0xFFFFFF, 20);
+    const pointLight = new THREE.PointLight(0xFFFFFF, 30);
     pointLight.position.set(5, 5, 5);
     scene.add(pointLight);
 
     const handleScroll = () => {
       const vh = window.innerHeight;
       transitionProgress.current = Math.min(Math.max(window.scrollY / vh, 0), 1);
-      // Fade out after scrolling past the ecosystem section (approx 1.8vh)
       visibilityProgress.current = Math.min(Math.max(1 - (window.scrollY - vh * 1.6) / (vh * 0.4), 0), 1);
     };
 
@@ -150,14 +143,15 @@ export const ThreeGlobeBanner: React.FC = () => {
       // Globe Animation: Moves to center of viewport
       globeGroup.position.y = THREE.MathUtils.lerp(0.5, -0.2, p);
       globeGroup.scale.set(1 - p * 0.1, 1 - p * 0.1, 1 - p * 0.1);
-      globeGroup.rotation.y += 0.0015;
+      globeGroup.rotation.y += 0.002;
+      globeGroup.rotation.x += 0.0005;
 
       // Ecosystem Elements emergence
       const emergence = Math.max((p - 0.4) / 0.5, 0); 
       
       points.forEach((pMesh, i) => {
         const angle = (i / points.length) * Math.PI * 2;
-        const radius = 4.2; // Radius to match the UI cards
+        const radius = 4.2; 
         
         const targetX = Math.cos(angle) * radius;
         const targetY = Math.sin(angle) * radius + globeGroup.position.y;
@@ -178,16 +172,17 @@ export const ThreeGlobeBanner: React.FC = () => {
         
         const curvePoints = curve.getPoints(50);
         lines[i].geometry.setFromPoints(curvePoints);
-        lines[i].material.opacity = emergence * 0.25;
+        lines[i].material.opacity = emergence * 0.4;
 
-        // Update "Shining" Pulses
+        // Update "Shining" Pulses - Continuous Loop from globe
         const pulse = pulses[i];
-        if (emergence > 0.05) {
+        if (emergence > 0.1) {
           pulse.mesh.visible = true;
           pulse.progress = (pulse.progress + pulse.speed) % 1;
           const pos = curve.getPointAt(pulse.progress);
           pulse.mesh.position.copy(pos);
-          pulse.mesh.material.opacity = Math.sin(pulse.progress * Math.PI) * emergence; // Pulse effect
+          pulse.mesh.material.opacity = Math.sin(pulse.progress * Math.PI) * emergence;
+          pulse.mesh.scale.setScalar(0.5 + Math.sin(pulse.progress * Math.PI) * 1.5);
         } else {
           pulse.mesh.visible = false;
         }
