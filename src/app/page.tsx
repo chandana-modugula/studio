@@ -17,37 +17,17 @@ import {
   Users,
   Briefcase,
   Code,
-  Zap
+  Zap,
+  CheckCircle2,
+  Sparkles,
+  PenTool,
+  ImageIcon,
+  Mic,
+  BarChart3,
+  RefreshCcw
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
-
-const products = [
-  {
-    title: 'Vitel Compute',
-    description: 'High-performance virtual machines optimized for enterprise workloads and heavy AI/ML training.',
-    price: 'Starting at $0.04/hr',
-    icon: <Cpu className="w-8 h-8 text-primary" />,
-    features: ['Auto-scaling', 'GPU instances', 'Dedicated hosts'],
-    image: PlaceHolderImages.find(p => p.id === 'compute-service')?.imageUrl
-  },
-  {
-    title: 'Vitel Storage',
-    description: 'Petabyte-scale object storage with 99.999999999% durability and instant data retrieval.',
-    price: 'Starting at $0.02/GB',
-    icon: <Database className="w-8 h-8 text-primary" />,
-    features: ['Encrypted at rest', 'Cross-region replication', 'Lifecycle management'],
-    image: PlaceHolderImages.find(p => p.id === 'storage-service')?.imageUrl
-  },
-  {
-    title: 'Vitel Mesh',
-    description: 'Ultra-low latency content delivery network with edge computing capabilities worldwide.',
-    price: 'Starting at $50/mo',
-    icon: <Globe className="w-8 h-8 text-primary" />,
-    features: ['DDoS protection', 'Serverless at Edge', 'Smart routing'],
-    image: PlaceHolderImages.find(p => p.id === 'ai-service')?.imageUrl
-  }
-];
 
 const ecosystemServices = [
   { 
@@ -87,6 +67,44 @@ const ecosystemServices = [
   },
 ];
 
+const aiFeatures = [
+  {
+    title: 'AI Writing Assistant',
+    description: 'Generate polished emails, blogs, and documents in seconds. Powered by Vitel AI\'s smart language model for speed and clarity.',
+    icon: <PenTool className="w-6 h-6 text-blue-500" />,
+    bullets: ['Get instant responses', 'Maintain grammar and tone', 'Write faster with completions'],
+    image: 'https://picsum.photos/seed/writing/600/400'
+  },
+  {
+    title: 'Image Generation Tool',
+    description: 'Create stunning visuals with just a few words. No design skills required—just describe and generate.',
+    icon: <ImageIcon className="w-6 h-6 text-purple-500" />,
+    bullets: ['Brand-ready outputs', 'Multiple style variations', 'High-resolution exports'],
+    image: 'https://picsum.photos/seed/imaging/600/400'
+  },
+  {
+    title: 'Intelligent Voice Bot',
+    description: 'Automate customer support with human-like voice interactions. Multilingual support for a global audience.',
+    icon: <Mic className="w-6 h-6 text-emerald-500" />,
+    bullets: ['24/7 Availability', 'Natural speech patterns', 'Sentiment analysis'],
+    image: 'https://picsum.photos/seed/voice/600/400'
+  },
+  {
+    title: 'Predictive Analytics',
+    description: 'Turn your data into actionable insights. Forecast trends and make data-driven decisions with confidence.',
+    icon: <BarChart3 className="w-6 h-6 text-amber-500" />,
+    bullets: ['Real-time processing', 'Anomaly detection', 'Custom report builder'],
+    image: 'https://picsum.photos/seed/data/600/400'
+  },
+  {
+    title: 'Automated CRM Sync',
+    description: 'Keep your sales pipeline healthy without manual entry. Vitel AI syncs across all your enterprise platforms.',
+    icon: <RefreshCcw className="w-6 h-6 text-cyan-500" />,
+    bullets: ['One-click integration', 'Lead scoring', 'History tracking'],
+    image: 'https://picsum.photos/seed/crm/600/400'
+  }
+];
+
 export default function LandingPage() {
   const [scrollPos, setScrollPos] = useState(0);
 
@@ -99,7 +117,7 @@ export default function LandingPage() {
   }, []);
 
   const vh = typeof window !== 'undefined' ? window.innerHeight : 0;
-  const isEcosystemActive = scrollPos > vh * 0.4;
+  const isEcosystemActive = scrollPos > vh * 0.4 && scrollPos < vh * 1.8;
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -115,7 +133,7 @@ export default function LandingPage() {
         </div>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
           <a href="#ecosystem" className="hover:text-primary transition-colors font-semibold">Ecosystem</a>
-          <a href="#products" className="hover:text-primary transition-colors font-semibold">Core Infrastructure</a>
+          <a href="#ai-powerhouse" className="hover:text-primary transition-colors font-semibold">AI Solutions</a>
           <a href="#consultation" className="hover:text-primary transition-colors font-semibold">Solutions</a>
         </nav>
         <Button variant="default" className="font-headline font-bold" asChild>
@@ -137,7 +155,7 @@ export default function LandingPage() {
             VitelGlobal scales your business beyond boundaries.
           </p>
           <div className="pt-6">
-            <Button size="lg" className="h-14 px-8 text-lg font-headline gap-2 group" asChild>
+            <Button size="lg" className="h-14 px-8 text-lg font-headline gap-2 group shadow-xl hover:shadow-primary/20" asChild>
               <a href="#ecosystem">
                 Explore Our Ecosystem
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -147,9 +165,9 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Ecosystem Section */}
-      <section id="ecosystem" className="relative min-h-screen flex flex-col items-center justify-center py-32 px-6 overflow-hidden">
-        <div className="max-w-7xl w-full relative z-10 h-full flex flex-col">
+      {/* Ecosystem Section - Where the globe settles */}
+      <section id="ecosystem" className="relative h-[150vh] flex flex-col items-center py-32 px-6 overflow-hidden">
+        <div className="sticky top-32 max-w-7xl w-full relative z-10 flex flex-col">
           <div className={cn(
             "text-center transition-all duration-1000",
             isEcosystemActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
@@ -160,28 +178,27 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="relative flex-1 min-h-[600px] w-full max-w-5xl mx-auto flex items-center justify-center">
+          <div className="relative flex-1 min-h-[600px] w-full max-w-5xl mx-auto flex items-center justify-center mt-12">
             {ecosystemServices.map((service, i) => {
-              // Circular distribution matching the 3D points
               const angle = (i / ecosystemServices.length) * Math.PI * 2;
-              const radius = 280; // Distance from center in pixels
+              const radius = 320; 
               const x = Math.cos(angle) * radius;
-              const y = Math.sin(angle) * radius + 50; // offset slightly for globe position
+              const y = Math.sin(angle) * radius;
 
               return (
                 <div 
                   key={i} 
                   className={cn(
-                    "absolute glass-card p-5 rounded-2xl w-[240px] border-l-4 shadow-xl transition-all duration-1000 ease-out",
+                    "absolute glass-card p-5 rounded-2xl w-[260px] border-l-4 shadow-xl transition-all duration-1000 ease-out",
                     service.border,
                     isEcosystemActive 
                       ? "opacity-100 translate-x-0 translate-y-0 scale-100" 
-                      : "opacity-0 scale-0"
+                      : "opacity-0 scale-0 pointer-events-none"
                   )}
                   style={{ 
-                    left: `calc(50% + ${x}px - 120px)`,
+                    left: `calc(50% + ${x}px - 130px)`,
                     top: `calc(50% + ${y}px - 60px)`,
-                    transitionDelay: `${i * 150}ms`
+                    transitionDelay: `${i * 100}ms`
                   }}
                 >
                   <div className="flex items-center gap-3 mb-2">
@@ -198,49 +215,69 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Product Showcase */}
-      <section id="products" className="py-24 px-6 bg-slate-50/50">
-        <div className="max-w-7xl mx-auto space-y-16">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 text-center md:text-left">
-            <div className="space-y-4">
-              <h2 className="text-4xl md:text-5xl font-headline font-bold">Scalable <span className="text-primary">Core Infrastructure</span></h2>
-              <p className="text-muted-foreground text-lg max-w-xl">
-                The building blocks for your global presence. Rock-solid stability at internet scale.
-              </p>
+      {/* AI Powerhouse Section - Sticky Left Column */}
+      <section id="ai-powerhouse" className="py-24 px-6 bg-slate-50/30">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 relative">
+          {/* Left Side: Sticky Content */}
+          <div className="lg:sticky lg:top-32 h-fit space-y-8">
+            <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+              <Sparkles className="w-6 h-6 text-primary" />
+            </div>
+            <h2 className="text-5xl md:text-6xl font-headline font-bold tracking-tighter leading-[1.1]">
+              Unlock the Power <br />of <span className="text-primary">Gen AI</span>
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-md font-medium leading-relaxed">
+              Boost productivity and creativity with tools built for content, automation, and insights powered by Vitel AI.
+            </p>
+            <div className="pt-4">
+              <Button size="lg" className="rounded-full px-8 h-12 bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20 font-bold">
+                Get App
+              </Button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {products.map((product, i) => (
-              <Card key={i} className="glass-card group hover:border-primary/50 transition-all duration-300">
-                <div className="h-48 relative overflow-hidden rounded-t-xl">
-                  <Image 
-                    src={product.image || 'https://picsum.photos/seed/default/800/600'} 
-                    alt={product.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    data-ai-hint="technology server"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
-                </div>
-                <CardHeader>
-                  <div className="mb-4">{product.icon}</div>
-                  <CardTitle className="text-2xl font-headline">{product.title}</CardTitle>
-                  <CardDescription className="text-base">{product.description}</CardDescription>
-                </CardHeader>
-                <CardFooter className="flex justify-between items-center border-t border-black/5 pt-6">
-                  <span className="font-headline font-bold text-lg">{product.price}</span>
-                  <Button variant="outline" size="sm" className="gap-2 font-bold">
-                    Details <ArrowRight className="w-3 h-3" />
-                  </Button>
-                </CardFooter>
+          {/* Right Side: Scrollable Cards */}
+          <div className="space-y-8">
+            {aiFeatures.map((feature, i) => (
+              <Card key={i} className="glass-card border-none shadow-2xl shadow-black/5 overflow-hidden group hover:scale-[1.02] transition-all duration-500">
+                <CardContent className="p-0 flex flex-col md:flex-row">
+                  <div className="flex-1 p-8 space-y-6">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-white rounded-xl shadow-sm border border-black/5">
+                        {feature.icon}
+                      </div>
+                      <h3 className="text-2xl font-headline font-bold">{feature.title}</h3>
+                    </div>
+                    <p className="text-muted-foreground font-medium leading-relaxed">
+                      {feature.description}
+                    </p>
+                    <div className="space-y-3 pt-2">
+                      {feature.bullets.map((bullet, idx) => (
+                        <div key={idx} className="flex items-center gap-3">
+                          <CheckCircle2 className="w-5 h-5 text-primary" />
+                          <span className="text-sm font-semibold text-foreground/80">{bullet}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="w-full md:w-[240px] bg-slate-100/50 relative min-h-[200px] overflow-hidden">
+                    <Image 
+                      src={feature.image} 
+                      alt={feature.title}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                      data-ai-hint="smartphone interface"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-l from-white/10 to-transparent" />
+                  </div>
+                </CardContent>
               </Card>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Consultation */}
+      {/* Consultation Section */}
       <section id="consultation" className="py-32 px-6">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="space-y-8 text-center lg:text-left">
