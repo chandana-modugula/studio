@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useEffect, useRef } from 'react';
@@ -28,43 +27,52 @@ export const ThreeGlobeBanner: React.FC = () => {
     // Renderer
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     containerRef.current.appendChild(renderer.domElement);
 
     // Globe
     const geometry = new THREE.SphereGeometry(2, 64, 64);
     const material = new THREE.MeshStandardMaterial({
-      color: 0x4DA0FF,
+      color: 0x2563EB,
       wireframe: true,
       transparent: true,
-      opacity: 0.3,
+      opacity: 0.2,
     });
     const globe = new THREE.Mesh(geometry, material);
     scene.add(globe);
 
     // Core light sphere
-    const coreGeometry = new THREE.SphereGeometry(1.5, 32, 32);
+    const coreGeometry = new THREE.SphereGeometry(1.4, 32, 32);
     const coreMaterial = new THREE.MeshBasicMaterial({
-      color: 0x4DA0FF,
+      color: 0x2563EB,
       transparent: true,
-      opacity: 0.1,
+      opacity: 0.05,
     });
     const core = new THREE.Mesh(coreGeometry, coreMaterial);
     scene.add(core);
 
     // Floating product elements (cubes/diamonds representing products)
-    const productCount = 8;
+    const productCount = 12;
     const products: THREE.Mesh[] = [];
     const productGroup = new THREE.Group();
     
+    // Palette for multi-color elements
+    const colors = [0x2563EB, 0x6366F1, 0x8B5CF6, 0xEC4899, 0x14B8A6];
+    
     for (let i = 0; i < productCount; i++) {
       const pGeo = new THREE.IcosahedronGeometry(0.2, 0);
-      const pMat = new THREE.MeshStandardMaterial({ color: 0x9EE7F6, emissive: 0x9EE7F6, emissiveIntensity: 0.5 });
+      const color = colors[i % colors.length];
+      const pMat = new THREE.MeshStandardMaterial({ 
+        color: color, 
+        emissive: color, 
+        emissiveIntensity: 0.8,
+        flatShading: true 
+      });
       const pMesh = new THREE.Mesh(pGeo, pMat);
       
       const phi = Math.acos(-1 + (2 * i) / productCount);
       const theta = Math.sqrt(productCount * Math.PI) * phi;
-      const radius = 2.8;
+      const radius = 2.8 + Math.random() * 0.4;
 
       pMesh.position.set(
         radius * Math.cos(theta) * Math.sin(phi),
@@ -72,30 +80,32 @@ export const ThreeGlobeBanner: React.FC = () => {
         radius * Math.cos(phi)
       );
       
+      pMesh.rotation.set(Math.random(), Math.random(), Math.random());
+      
       productGroup.add(pMesh);
       products.push(pMesh);
     }
     scene.add(productGroup);
 
     // Lights
-    const ambientLight = new THREE.AmbientLight(0x404040, 2);
+    const ambientLight = new THREE.AmbientLight(0xFFFFFF, 0.8);
     scene.add(ambientLight);
 
-    const pointLight = new THREE.PointLight(0x9EE7F6, 5);
+    const pointLight = new THREE.PointLight(0xFFFFFF, 10);
     pointLight.position.set(5, 5, 5);
     scene.add(pointLight);
 
     const handleMouseMove = (event: MouseEvent) => {
-      mouseX.current = (event.clientX - window.innerWidth / 2) / 100;
-      mouseY.current = (event.clientY - window.innerHeight / 2) / 100;
+      mouseX.current = (event.clientX - window.innerWidth / 2) / 150;
+      mouseY.current = (event.clientY - window.innerHeight / 2) / 150;
       
-      // Basic zoom effect based on vertical mouse position
-      zoom.current = 1 + (event.clientY / window.innerHeight) * 0.5;
+      zoom.current = 1 + (event.clientY / window.innerHeight) * 0.2;
     };
 
     const handleResize = () => {
-      const w = containerRef.current?.clientWidth || window.innerWidth;
-      const h = containerRef.current?.clientHeight || window.innerHeight;
+      if (!containerRef.current) return;
+      const w = containerRef.current.clientWidth;
+      const h = containerRef.current.clientHeight;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -110,17 +120,17 @@ export const ThreeGlobeBanner: React.FC = () => {
       targetX.current += (mouseX.current - targetX.current) * 0.05;
       targetY.current += (mouseY.current - targetY.current) * 0.05;
 
-      globe.rotation.y += 0.005;
-      globe.rotation.x = targetY.current * 0.5;
-      globe.rotation.z = targetX.current * 0.5;
+      globe.rotation.y += 0.003;
+      globe.rotation.x = targetY.current * 0.2;
+      globe.rotation.z = targetX.current * 0.2;
 
-      productGroup.rotation.y -= 0.003;
-      productGroup.rotation.z += 0.001;
+      productGroup.rotation.y -= 0.002;
+      productGroup.rotation.z += 0.0005;
       
       products.forEach((p, idx) => {
         p.rotation.x += 0.01;
-        p.rotation.y += 0.01;
-        p.position.y += Math.sin(Date.now() * 0.001 + idx) * 0.002;
+        p.rotation.y += 0.015;
+        p.position.y += Math.sin(Date.now() * 0.001 + idx) * 0.001;
       });
 
       camera.position.z = 5 / zoom.current;
@@ -133,6 +143,9 @@ export const ThreeGlobeBanner: React.FC = () => {
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
+      if (containerRef.current?.contains(renderer.domElement)) {
+        containerRef.current.removeChild(renderer.domElement);
+      }
       renderer.dispose();
     };
   }, []);
@@ -140,7 +153,7 @@ export const ThreeGlobeBanner: React.FC = () => {
   return (
     <div 
       ref={containerRef} 
-      className="absolute inset-0 w-full h-full -z-10 opacity-60 pointer-events-none"
+      className="absolute inset-0 w-full h-full -z-10 opacity-80 pointer-events-none"
     />
   );
 };

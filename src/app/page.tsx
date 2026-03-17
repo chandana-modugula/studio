@@ -1,4 +1,3 @@
-
 import React from 'react';
 import Image from 'next/image';
 import { ThreeGlobeBanner } from '@/components/ThreeGlobeBanner';
@@ -22,7 +21,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const products = [
   {
-    title: 'Aether Compute',
+    title: 'Vitel Compute',
     description: 'High-performance virtual machines optimized for enterprise workloads and heavy AI/ML training.',
     price: 'Starting at $0.04/hr',
     icon: <Cpu className="w-8 h-8 text-primary" />,
@@ -30,7 +29,7 @@ const products = [
     image: PlaceHolderImages.find(p => p.id === 'compute-service')?.imageUrl
   },
   {
-    title: 'Aether Storage',
+    title: 'Vitel Storage',
     description: 'Petabyte-scale object storage with 99.999999999% durability and instant data retrieval.',
     price: 'Starting at $0.02/GB',
     icon: <Database className="w-8 h-8 text-primary" />,
@@ -38,7 +37,7 @@ const products = [
     image: PlaceHolderImages.find(p => p.id === 'storage-service')?.imageUrl
   },
   {
-    title: 'Global Mesh',
+    title: 'Vitel Mesh',
     description: 'Ultra-low latency content delivery network with edge computing capabilities worldwide.',
     price: 'Starting at $50/mo',
     icon: <Globe className="w-8 h-8 text-primary" />,
@@ -49,19 +48,19 @@ const products = [
 
 const testimonials = [
   {
-    quote: "AetherCloud revolutionized our data processing pipeline. We've seen a 40% reduction in latency across all regions.",
+    quote: "VitelGlobal revolutionized our data processing pipeline. We've seen a 40% reduction in latency across all regions.",
     author: "Sarah Jenkins",
     role: "CTO at Acme Corp",
     logo: PlaceHolderImages.find(p => p.id === 'logo-acme')?.imageUrl
   },
   {
-    quote: "The reliability of Aether's infrastructure is unmatched. We migrated 10PB of data with zero downtime.",
+    quote: "The reliability of Vitel's infrastructure is unmatched. We migrated 10PB of data with zero downtime.",
     author: "David Chen",
     role: "VP of Engineering at Globex",
     logo: PlaceHolderImages.find(p => p.id === 'logo-globex')?.imageUrl
   },
   {
-    quote: "AI training that used to take weeks now takes days. Aether's GPU instances are a game-changer for our R&D.",
+    quote: "AI training that used to take weeks now takes days. Vitel's GPU instances are a game-changer for our R&D.",
     author: "Dr. Elena Rossi",
     role: "Lead Scientist at Soylent Corp",
     logo: PlaceHolderImages.find(p => p.id === 'logo-soylent')?.imageUrl
@@ -72,12 +71,12 @@ export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Navigation */}
-      <header className="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center backdrop-blur-md border-b border-white/5">
+      <header className="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center backdrop-blur-md border-b border-black/5">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-lg">
             <Cloud className="text-primary-foreground w-5 h-5" />
           </div>
-          <span className="text-xl font-headline font-bold tracking-tight">AetherCloud</span>
+          <span className="text-xl font-headline font-bold tracking-tight text-foreground">VitelGlobal</span>
         </div>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
           <a href="#products" className="hover:text-primary transition-colors">Products</a>
@@ -93,16 +92,16 @@ export default function LandingPage() {
       <section className="relative min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden pt-20">
         <ThreeGlobeBanner />
         
-        <div className="relative z-10 max-w-5xl w-full text-center space-y-8 animate-in fade-in slide-in-from-bottom-12 duration-1000">
+        <div className="relative z-10 max-w-5xl w-full text-center space-y-8 animate-in fade-in duration-1000">
           <Badge variant="outline" className="px-4 py-1.5 border-primary/20 bg-primary/5 text-primary rounded-full mb-4">
             Trusted by Fortune 500 Enterprises
           </Badge>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-headline font-bold leading-[1.1] md:leading-[1.1] tracking-tighter">
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-headline font-bold leading-[1.1] md:leading-[1.1] tracking-tighter text-foreground">
             Scale Without <span className="text-primary">Boundaries</span>
           </h1>
           <p className="text-lg md:text-2xl text-muted-foreground max-w-3xl mx-auto font-medium">
             Next-generation cloud infrastructure built for the speed of modern business. 
-            Deploy worldwide in milliseconds with AetherCloud.
+            Deploy worldwide in milliseconds with VitelGlobal.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <Button size="lg" className="h-14 px-8 text-lg font-headline gap-2 group" asChild>
@@ -111,17 +110,17 @@ export default function LandingPage() {
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </a>
             </Button>
-            <Button size="lg" variant="outline" className="h-14 px-8 text-lg font-headline border-white/10 hover:bg-white/5">
+            <Button size="lg" variant="outline" className="h-14 px-8 text-lg font-headline border-black/10 hover:bg-black/5">
               Explore Documentation
             </Button>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-20 border-t border-white/5">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-20 border-t border-black/5">
             {[
-              { label: 'Uptime SLA', value: '99.999%', icon: <Activity className="w-5 h-5 text-accent" /> },
-              { label: 'Edge Locations', value: '250+', icon: <Globe className="w-5 h-5 text-accent" /> },
-              { label: 'Compliance', value: 'ISO/GDPR', icon: <ShieldCheck className="w-5 h-5 text-accent" /> },
-              { label: 'Deployment', value: '< 100ms', icon: <Zap className="w-5 h-5 text-accent" /> },
+              { label: 'Uptime SLA', value: '99.999%', icon: <Activity className="w-5 h-5 text-primary" /> },
+              { label: 'Edge Locations', value: '250+', icon: <Globe className="w-5 h-5 text-primary" /> },
+              { label: 'Compliance', value: 'ISO/GDPR', icon: <ShieldCheck className="w-5 h-5 text-primary" /> },
+              { label: 'Deployment', value: '< 100ms', icon: <Zap className="w-5 h-5 text-primary" /> },
             ].map((stat, i) => (
               <div key={i} className="flex flex-col items-center gap-1">
                 <div className="flex items-center gap-2 text-primary">
@@ -136,7 +135,7 @@ export default function LandingPage() {
       </section>
 
       {/* Product Showcase */}
-      <section id="products" className="py-24 px-6 relative">
+      <section id="products" className="py-24 px-6 relative bg-white/50">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-4">
@@ -159,7 +158,7 @@ export default function LandingPage() {
                     alt={product.title}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    data-ai-hint="cloud infrastructure"
+                    data-ai-hint="cloud technology"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
                 </div>
@@ -178,7 +177,7 @@ export default function LandingPage() {
                     ))}
                   </div>
                 </CardContent>
-                <CardFooter className="flex justify-between items-center border-t border-white/5 pt-6">
+                <CardFooter className="flex justify-between items-center border-t border-black/5 pt-6">
                   <span className="font-headline font-bold text-lg">{product.price}</span>
                   <Button variant="secondary" size="sm">Learn More</Button>
                 </CardFooter>
@@ -189,12 +188,12 @@ export default function LandingPage() {
       </section>
 
       {/* Testimonials */}
-      <section id="testimonials" className="py-24 px-6 bg-white/[0.02]">
+      <section id="testimonials" className="py-24 px-6 bg-slate-50">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="text-center space-y-4">
             <h2 className="text-4xl md:text-5xl font-headline font-bold">What Industry Leaders Say</h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Join thousands of enterprises already scaling their business with AetherCloud infrastructure.
+              Join thousands of enterprises already scaling their business with VitelGlobal infrastructure.
             </p>
           </div>
 
@@ -208,7 +207,7 @@ export default function LandingPage() {
                   <p className="text-lg italic text-foreground/90">&quot;{t.quote}&quot;</p>
                 </div>
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center font-headline font-bold text-primary">
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center font-headline font-bold text-primary">
                     {t.author[0]}
                   </div>
                   <div>
@@ -240,8 +239,8 @@ export default function LandingPage() {
                 { title: '24/7 Dedicated Support', desc: 'Direct access to senior cloud engineers at any time.' },
               ].map((item, i) => (
                 <div key={i} className="flex gap-4">
-                  <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center shrink-0">
-                    <Layers className="text-accent w-5 h-5" />
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                    <Layers className="text-primary w-5 h-5" />
                   </div>
                   <div>
                     <h4 className="font-headline font-bold text-lg">{item.title}</h4>
@@ -257,14 +256,14 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-6 border-t border-white/5 bg-background">
+      <footer className="py-12 px-6 border-t border-black/5 bg-background">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
           <div className="space-y-4 max-w-sm">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
                 <Cloud className="text-primary-foreground w-5 h-5" />
               </div>
-              <span className="text-xl font-headline font-bold tracking-tight">AetherCloud</span>
+              <span className="text-xl font-headline font-bold tracking-tight text-foreground">VitelGlobal</span>
             </div>
             <p className="text-muted-foreground text-sm">
               The world's most innovative cloud provider. Built for developers, trusted by enterprises. 
@@ -302,8 +301,8 @@ export default function LandingPage() {
             </div>
           </div>
         </div>
-        <div className="max-w-7xl mx-auto pt-12 mt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
-          <p>© 2024 AetherCloud Systems Inc. All rights reserved.</p>
+        <div className="max-w-7xl mx-auto pt-12 mt-12 border-t border-black/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
+          <p>© 2024 VitelGlobal Systems Inc. All rights reserved.</p>
           <div className="flex gap-8">
             <a href="#" className="hover:text-foreground">Terms of Service</a>
             <a href="#" className="hover:text-foreground">Privacy Policy</a>
