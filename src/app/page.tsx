@@ -1,4 +1,6 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { ThreeGlobeBanner } from '@/components/ThreeGlobeBanner';
 import { ConsultationForm } from '@/components/ConsultationForm';
@@ -18,6 +20,7 @@ import {
   Zap
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { cn } from '@/lib/utils';
 
 const products = [
   {
@@ -85,6 +88,19 @@ const ecosystemServices = [
 ];
 
 export default function LandingPage() {
+  const [scrollPos, setScrollPos] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollPos(window.scrollY);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const vh = typeof window !== 'undefined' ? window.innerHeight : 0;
+  const isEcosystemActive = scrollPos > vh * 0.4;
+
   return (
     <div className="flex flex-col min-h-screen">
       <ThreeGlobeBanner />
@@ -98,11 +114,11 @@ export default function LandingPage() {
           <span className="text-xl font-headline font-bold tracking-tight text-foreground">VitelGlobal</span>
         </div>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
-          <a href="#ecosystem" className="hover:text-primary transition-colors">Ecosystem</a>
-          <a href="#products" className="hover:text-primary transition-colors">Core Infrastructure</a>
-          <a href="#consultation" className="hover:text-primary transition-colors">Solutions</a>
+          <a href="#ecosystem" className="hover:text-primary transition-colors font-semibold">Ecosystem</a>
+          <a href="#products" className="hover:text-primary transition-colors font-semibold">Core Infrastructure</a>
+          <a href="#consultation" className="hover:text-primary transition-colors font-semibold">Solutions</a>
         </nav>
-        <Button variant="default" className="font-headline" asChild>
+        <Button variant="default" className="font-headline font-bold" asChild>
           <a href="#consultation">Get Started</a>
         </Button>
       </header>
@@ -131,41 +147,50 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Ecosystem Section - Globe settles here */}
+      {/* Ecosystem Section */}
       <section id="ecosystem" className="relative min-h-screen flex flex-col items-center justify-center py-32 px-6 overflow-hidden">
-        <div className="max-w-7xl w-full relative z-10">
-          <div className="text-center mb-64">
+        <div className="max-w-7xl w-full relative z-10 h-full flex flex-col">
+          <div className={cn(
+            "text-center transition-all duration-1000",
+            isEcosystemActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+          )}>
             <h2 className="text-5xl md:text-7xl font-headline font-bold mb-6">Unified <span className="text-primary">Ecosystem</span></h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               A seamless suite of integrated services powering every touchpoint of your enterprise.
             </p>
           </div>
 
-          {/* Service Cards positioned around the center globe */}
-          <div className="relative h-[600px] w-full max-w-5xl mx-auto">
+          <div className="relative flex-1 min-h-[600px] w-full max-w-5xl mx-auto flex items-center justify-center">
             {ecosystemServices.map((service, i) => {
-              // Position cards in a spread around the globe
-              const positions = [
-                "top-[-40px] left-[0%]",   // Dev Cloud
-                "top-[20%] right-[0%]",    // HR & Payroll
-                "bottom-[10%] right-[5%]", // Talent Cloud
-                "bottom-[10%] left-[5%]",  // Vitel SMS
-                "top-[20%] left-[0%]",     // Communication Cloud
-              ];
-              
+              // Circular distribution matching the 3D points
+              const angle = (i / ecosystemServices.length) * Math.PI * 2;
+              const radius = 280; // Distance from center in pixels
+              const x = Math.cos(angle) * radius;
+              const y = Math.sin(angle) * radius + 50; // offset slightly for globe position
+
               return (
                 <div 
                   key={i} 
-                  className={`absolute ${positions[i]} glass-card p-5 rounded-2xl w-full max-w-[240px] border-l-4 ${service.border} shadow-xl animate-in fade-in zoom-in duration-1000 delay-${i * 200}`}
-                  style={{ transform: `translateY(${Math.sin(i) * 10}px)` }}
+                  className={cn(
+                    "absolute glass-card p-5 rounded-2xl w-[240px] border-l-4 shadow-xl transition-all duration-1000 ease-out",
+                    service.border,
+                    isEcosystemActive 
+                      ? "opacity-100 translate-x-0 translate-y-0 scale-100" 
+                      : "opacity-0 scale-0"
+                  )}
+                  style={{ 
+                    left: `calc(50% + ${x}px - 120px)`,
+                    top: `calc(50% + ${y}px - 60px)`,
+                    transitionDelay: `${i * 150}ms`
+                  }}
                 >
                   <div className="flex items-center gap-3 mb-2">
-                    <div className={`w-8 h-8 rounded-lg ${service.color} flex items-center justify-center text-white`}>
+                    <div className={cn("w-8 h-8 rounded-lg flex items-center justify-center text-white", service.color)}>
                       {service.icon}
                     </div>
                     <h3 className="font-headline font-bold text-base leading-none">{service.name}</h3>
                   </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{service.desc}</p>
+                  <p className="text-xs text-muted-foreground font-medium leading-relaxed">{service.desc}</p>
                 </div>
               );
             })}
@@ -205,7 +230,7 @@ export default function LandingPage() {
                 </CardHeader>
                 <CardFooter className="flex justify-between items-center border-t border-black/5 pt-6">
                   <span className="font-headline font-bold text-lg">{product.price}</span>
-                  <Button variant="outline" size="sm" className="gap-2">
+                  <Button variant="outline" size="sm" className="gap-2 font-bold">
                     Details <ArrowRight className="w-3 h-3" />
                   </Button>
                 </CardFooter>
@@ -229,11 +254,11 @@ export default function LandingPage() {
               Get in touch with our solutions team to tailor a cloud strategy that fits your unique enterprise requirements.
             </p>
             <div className="flex flex-wrap justify-center lg:justify-start gap-4">
-              <div className="flex items-center gap-2 text-sm font-medium">
+              <div className="flex items-center gap-2 text-sm font-semibold">
                 <Zap className="w-4 h-4 text-primary" />
                 <span>Fast Deployment</span>
               </div>
-              <div className="flex items-center gap-2 text-sm font-medium">
+              <div className="flex items-center gap-2 text-sm font-semibold">
                 <Globe className="w-4 h-4 text-primary" />
                 <span>Global Coverage</span>
               </div>
@@ -252,10 +277,10 @@ export default function LandingPage() {
             </div>
             <span className="text-xl font-headline font-bold tracking-tight text-foreground">VitelGlobal</span>
           </div>
-          <p className="text-muted-foreground text-sm italic">
+          <p className="text-muted-foreground text-sm italic font-medium">
             Empowering the global enterprise with unified cloud intelligence.
           </p>
-          <div className="flex gap-8 text-sm text-muted-foreground">
+          <div className="flex gap-8 text-sm text-muted-foreground font-semibold">
             <a href="#" className="hover:text-primary transition-colors">Documentation</a>
             <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-primary transition-colors">Terms of Service</a>
