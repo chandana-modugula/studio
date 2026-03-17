@@ -217,7 +217,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Ecosystem Section - Globe settles here */}
+      {/* Ecosystem Section */}
       <section id="ecosystem" className="relative h-[150vh] flex flex-col items-center py-32 px-6 overflow-hidden">
         <div className="sticky top-32 max-w-7xl w-full relative z-10 flex flex-col">
           <div className={cn(
@@ -267,7 +267,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* AI Powerhouse Section - Sticky Left Column */}
+      {/* AI Powerhouse Section */}
       <section id="ai-powerhouse" className="py-24 px-6 bg-slate-50/30">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 relative">
           <div className="lg:sticky lg:top-32 h-fit space-y-8">
@@ -327,9 +327,19 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Feature Connectivity Hub Section */}
-      <section id="connectivity" className="py-32 px-6 bg-white overflow-hidden">
-        <div className="max-w-7xl mx-auto relative min-h-[1000px]">
+      {/* AI Connectivity Hub Section */}
+      <section id="connectivity" className="py-24 px-6 bg-white overflow-hidden border-b border-black/5">
+        <div className="max-w-7xl mx-auto text-center mb-16 relative z-10">
+          <Badge variant="outline" className="px-4 py-1.5 border-orange-200 bg-orange-50 text-orange-600 rounded-full mb-6">
+            Intelligent Connectivity
+          </Badge>
+          <h2 className="text-5xl md:text-6xl font-headline font-bold mb-6">Omni-Channel <span className="text-orange-600">Sync</span></h2>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto font-medium">
+            The central nervous system of your business, connecting every service into a unified, high-speed intelligence hub.
+          </p>
+        </div>
+
+        <div className="max-w-7xl mx-auto relative min-h-[850px]">
           {/* SVG Connecting Lines Background */}
           <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1200 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -339,21 +349,21 @@ export default function LandingPage() {
               </linearGradient>
             </defs>
             {/* Top Row Lines */}
-            <path d="M600 500C500 500 350 400 250 150" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
+            <path d="M600 500C500 500 300 400 200 150" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
             <path d="M600 500C600 400 600 300 600 150" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
-            <path d="M600 500C700 500 850 400 950 150" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
+            <path d="M600 500C700 500 900 400 1000 150" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
             {/* Bottom Row Lines */}
-            <path d="M600 500C500 500 350 600 250 850" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
+            <path d="M600 500C500 500 300 600 200 850" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
             <path d="M600 500C600 600 600 750 600 850" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
-            <path d="M600 500C700 500 850 600 950 850" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
+            <path d="M600 500C700 500 900 600 1000 850" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
             
             {/* Shining Paths */}
-            <path d="M600 500C500 500 350 400 250 150" stroke="url(#hubGradient)" strokeWidth="2" />
+            <path d="M600 500C500 500 300 400 200 150" stroke="url(#hubGradient)" strokeWidth="2" />
             <path d="M600 500C600 400 600 300 600 150" stroke="url(#hubGradient)" strokeWidth="2" />
-            <path d="M600 500C700 500 850 400 950 150" stroke="url(#hubGradient)" strokeWidth="2" />
-            <path d="M600 500C500 500 350 600 250 850" stroke="url(#hubGradient)" strokeWidth="2" />
+            <path d="M600 500C700 500 900 400 1000 150" stroke="url(#hubGradient)" strokeWidth="2" />
+            <path d="M600 500C500 500 300 600 200 850" stroke="url(#hubGradient)" strokeWidth="2" />
             <path d="M600 500C600 600 600 750 600 850" stroke="url(#hubGradient)" strokeWidth="2" />
-            <path d="M600 500C700 500 850 600 950 850" stroke="url(#hubGradient)" strokeWidth="2" />
+            <path d="M600 500C700 500 900 600 1000 850" stroke="url(#hubGradient)" strokeWidth="2" />
           </svg>
 
           {/* Central Hub Orb with Vitel Logo */}
@@ -368,10 +378,10 @@ export default function LandingPage() {
           </div>
 
           {/* Hub Feature Cards - 3x3 Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-32 w-full relative z-10 pt-10">
+          <div className="grid grid-cols-1 lg:grid-cols-3 grid-rows-3 gap-12 lg:gap-32 w-full relative z-10">
             {hubFeatures.map((feature, i) => (
               <div key={i} className={cn("flex justify-center items-center", feature.className)}>
-                <Card className="glass-card w-full max-w-sm rounded-[2rem] border-none shadow-[0_20px_50px_rgba(0,0,0,0.05)] overflow-hidden hover:scale-[1.03] transition-transform duration-500">
+                <Card className="glass-card w-full max-w-sm rounded-[2rem] border-none shadow-[0_20px_50px_rgba(0,0,0,0.05)] overflow-hidden hover:scale-[1.03] transition-transform duration-500 bg-orange-50/5">
                   <CardContent className="p-8 pt-10 space-y-6 text-center">
                     <div className="w-20 h-20 mx-auto bg-orange-50/50 rounded-3xl shadow-sm border border-orange-100 flex items-center justify-center group-hover:rotate-6 transition-transform">
                       {feature.icon}
