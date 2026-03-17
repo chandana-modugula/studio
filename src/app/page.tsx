@@ -115,6 +115,12 @@ const hubFeatures = [
     title: 'Powered by Vitel AI',
     description: 'Leverage the cutting-edge power of our advanced models for all your tasks.',
     icon: <div className="text-4xl font-bold text-orange-600">4.0</div>,
+    className: "lg:col-start-2 lg:row-start-1"
+  },
+  {
+    title: 'Global Edge Network',
+    description: 'Ultra-low latency delivery across a distributed global infrastructure.',
+    icon: <Globe className="w-10 h-10 text-orange-500" />,
     className: "lg:col-start-3 lg:row-start-1"
   },
   {
@@ -122,6 +128,12 @@ const hubFeatures = [
     description: 'Continuous evolving to deliver better outputs through machine learning.',
     icon: <Sparkles className="w-10 h-10 text-orange-400" />,
     className: "lg:col-start-1 lg:row-start-3"
+  },
+  {
+    title: 'Seamless Scalability',
+    description: 'Effortlessly scale resources as your enterprise demands grow.',
+    icon: <Cpu className="w-10 h-10 text-orange-600" />,
+    className: "lg:col-start-2 lg:row-start-3"
   },
   {
     title: 'Secure and Reliable',
@@ -317,28 +329,31 @@ export default function LandingPage() {
 
       {/* Feature Connectivity Hub Section */}
       <section id="connectivity" className="py-32 px-6 bg-white overflow-hidden">
-        <div className="max-w-7xl mx-auto relative min-h-[800px]">
+        <div className="max-w-7xl mx-auto relative min-h-[1000px]">
           {/* SVG Connecting Lines Background */}
-          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
-            {/* Top Left Line */}
-            <path d="M600 400C500 400 350 350 300 150" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
-            <path d="M600 400C500 400 350 350 300 150" stroke="url(#hubGradient)" strokeWidth="2" />
-            {/* Top Right Line */}
-            <path d="M600 400C700 400 850 350 900 150" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
-            <path d="M600 400C700 400 850 350 900 150" stroke="url(#hubGradient)" strokeWidth="2" />
-            {/* Bottom Left Line */}
-            <path d="M600 400C500 400 350 450 300 650" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
-            <path d="M600 400C500 400 350 450 300 650" stroke="url(#hubGradient)" strokeWidth="2" />
-            {/* Bottom Right Line */}
-            <path d="M600 400C700 400 850 450 900 650" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
-            <path d="M600 400C700 400 850 450 900 650" stroke="url(#hubGradient)" strokeWidth="2" />
-            
+          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1200 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="hubGradient" x1="600" y1="400" x2="300" y2="150" gradientUnits="userSpaceOnUse">
+              <linearGradient id="hubGradient" x1="600" y1="500" x2="300" y2="150" gradientUnits="userSpaceOnUse">
                 <stop offset="0" stopColor="#F59E0B" stopOpacity="0.2" />
                 <stop offset="1" stopColor="#EA580C" stopOpacity="0.8" />
               </linearGradient>
             </defs>
+            {/* Top Row Lines */}
+            <path d="M600 500C500 500 350 400 250 150" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
+            <path d="M600 500C600 400 600 300 600 150" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
+            <path d="M600 500C700 500 850 400 950 150" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
+            {/* Bottom Row Lines */}
+            <path d="M600 500C500 500 350 600 250 850" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
+            <path d="M600 500C600 600 600 750 600 850" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
+            <path d="M600 500C700 500 850 600 950 850" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="4 4" />
+            
+            {/* Shining Paths */}
+            <path d="M600 500C500 500 350 400 250 150" stroke="url(#hubGradient)" strokeWidth="2" />
+            <path d="M600 500C600 400 600 300 600 150" stroke="url(#hubGradient)" strokeWidth="2" />
+            <path d="M600 500C700 500 850 400 950 150" stroke="url(#hubGradient)" strokeWidth="2" />
+            <path d="M600 500C500 500 350 600 250 850" stroke="url(#hubGradient)" strokeWidth="2" />
+            <path d="M600 500C600 600 600 750 600 850" stroke="url(#hubGradient)" strokeWidth="2" />
+            <path d="M600 500C700 500 850 600 950 850" stroke="url(#hubGradient)" strokeWidth="2" />
           </svg>
 
           {/* Central Hub Orb with Vitel Logo */}
@@ -352,7 +367,7 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Hub Feature Cards */}
+          {/* Hub Feature Cards - 3x3 Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-32 w-full relative z-10 pt-10">
             {hubFeatures.map((feature, i) => (
               <div key={i} className={cn("flex justify-center items-center", feature.className)}>
