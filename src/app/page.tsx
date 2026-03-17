@@ -15,7 +15,11 @@ import {
   ArrowRight, 
   Layers, 
   Activity,
-  ChevronRight
+  ChevronRight,
+  MessageSquare,
+  Users,
+  Briefcase,
+  Code
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -46,32 +50,46 @@ const products = [
   }
 ];
 
-const testimonials = [
-  {
-    quote: "VitelGlobal revolutionized our data processing pipeline. We've seen a 40% reduction in latency across all regions.",
-    author: "Sarah Jenkins",
-    role: "CTO at Acme Corp",
-    logo: PlaceHolderImages.find(p => p.id === 'logo-acme')?.imageUrl
+const ecosystemServices = [
+  { 
+    name: 'Dev Cloud', 
+    icon: <Code className="w-5 h-5" />, 
+    color: 'bg-blue-500', 
+    desc: 'Rapid dev-to-prod pipeline for agile teams.' 
   },
-  {
-    quote: "The reliability of Vitel's infrastructure is unmatched. We migrated 10PB of data with zero downtime.",
-    author: "David Chen",
-    role: "VP of Engineering at Globex",
-    logo: PlaceHolderImages.find(p => p.id === 'logo-globex')?.imageUrl
+  { 
+    name: 'HR & Payroll', 
+    icon: <Users className="w-5 h-5" />, 
+    color: 'bg-emerald-500', 
+    desc: 'Seamless workforce automation and global compliance.' 
   },
-  {
-    quote: "AI training that used to take weeks now takes days. Vitel's GPU instances are a game-changer for our R&D.",
-    author: "Dr. Elena Rossi",
-    role: "Lead Scientist at Soylent Corp",
-    logo: PlaceHolderImages.find(p => p.id === 'logo-soylent')?.imageUrl
-  }
+  { 
+    name: 'Talent Cloud', 
+    icon: <Briefcase className="w-5 h-5" />, 
+    color: 'bg-purple-500', 
+    desc: 'Intelligent recruitment powered by behavioral AI.' 
+  },
+  { 
+    name: 'Vitel SMS', 
+    icon: <MessageSquare className="w-5 h-5" />, 
+    color: 'bg-amber-500', 
+    desc: 'Enterprise-grade SMS gateway with 99.9% delivery.' 
+  },
+  { 
+    name: 'Communication Cloud', 
+    icon: <Cloud className="w-5 h-5" />, 
+    color: 'bg-cyan-500', 
+    desc: 'Omni-channel voice, video, and collaboration.' 
+  },
 ];
 
 export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen">
+      <ThreeGlobeBanner />
+
       {/* Navigation */}
-      <header className="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center backdrop-blur-md border-b border-black/5">
+      <header className="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center bg-white/50 backdrop-blur-md border-b border-black/5">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-lg">
             <Cloud className="text-primary-foreground w-5 h-5" />
@@ -80,8 +98,8 @@ export default function LandingPage() {
         </div>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
           <a href="#products" className="hover:text-primary transition-colors">Products</a>
+          <a href="#ecosystem" className="hover:text-primary transition-colors">Ecosystem</a>
           <a href="#testimonials" className="hover:text-primary transition-colors">Success Stories</a>
-          <a href="#consultation" className="hover:text-primary transition-colors">Pricing</a>
         </nav>
         <Button variant="default" className="font-headline" asChild>
           <a href="#consultation">Get Started</a>
@@ -89,45 +107,57 @@ export default function LandingPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden pt-20">
-        <ThreeGlobeBanner />
-        
-        <div className="relative z-10 max-w-5xl w-full text-center space-y-8 animate-in fade-in duration-1000">
+      <section className="relative h-screen flex flex-col items-center justify-center px-6 text-center">
+        <div className="max-w-5xl space-y-8 animate-in fade-in slide-in-from-bottom-10 duration-1000">
           <Badge variant="outline" className="px-4 py-1.5 border-primary/20 bg-primary/5 text-primary rounded-full mb-4">
-            Trusted by Fortune 500 Enterprises
+            Next-Gen Enterprise Infrastructure
           </Badge>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-headline font-bold leading-[1.1] md:leading-[1.1] tracking-tighter text-foreground">
-            Scale Without <span className="text-primary">Boundaries</span>
+          <h1 className="text-6xl md:text-8xl font-headline font-bold tracking-tighter text-foreground leading-tight">
+            The World is <br /><span className="text-primary">Connected</span>
           </h1>
-          <p className="text-lg md:text-2xl text-muted-foreground max-w-3xl mx-auto font-medium">
-            Next-generation cloud infrastructure built for the speed of modern business. 
-            Deploy worldwide in milliseconds with VitelGlobal.
+          <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto font-medium">
+            VitelGlobal provides the high-performance backbone for your digital ecosystem. 
+            From compute to communications, we scale with you.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <Button size="lg" className="h-14 px-8 text-lg font-headline gap-2 group" asChild>
-              <a href="#consultation">
-                Request a Consultation
+              <a href="#ecosystem">
+                Explore the Ecosystem
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </a>
             </Button>
-            <Button size="lg" variant="outline" className="h-14 px-8 text-lg font-headline border-black/10 hover:bg-black/5">
-              Explore Documentation
-            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Ecosystem Section - Where Globe Sits */}
+      <section id="ecosystem" className="relative min-h-screen flex flex-col items-center justify-center py-32 px-6">
+        <div className="max-w-7xl w-full">
+          <div className="text-center mb-40">
+            <h2 className="text-5xl md:text-7xl font-headline font-bold mb-6">Our Unified <span className="text-primary">Ecosystem</span></h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              A suite of integrated services designed to handle every aspect of your enterprise operations.
+            </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-20 border-t border-black/5">
-            {[
-              { label: 'Uptime SLA', value: '99.999%', icon: <Activity className="w-5 h-5 text-primary" /> },
-              { label: 'Edge Locations', value: '250+', icon: <Globe className="w-5 h-5 text-primary" /> },
-              { label: 'Compliance', value: 'ISO/GDPR', icon: <ShieldCheck className="w-5 h-5 text-primary" /> },
-              { label: 'Deployment', value: '< 100ms', icon: <Zap className="w-5 h-5 text-primary" /> },
-            ].map((stat, i) => (
-              <div key={i} className="flex flex-col items-center gap-1">
-                <div className="flex items-center gap-2 text-primary">
-                  {stat.icon}
-                  <span className="text-2xl font-headline font-bold text-foreground">{stat.value}</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 relative">
+            {ecosystemServices.map((service, i) => (
+              <div 
+                key={i} 
+                className={`glass-card p-6 rounded-2xl flex flex-col gap-4 border-l-4 transition-all hover:-translate-y-2 duration-300 ${
+                  i === 0 ? 'border-blue-500' : 
+                  i === 1 ? 'border-emerald-500' : 
+                  i === 2 ? 'border-purple-500' : 
+                  i === 3 ? 'border-amber-500' : 'border-cyan-500'
+                }`}
+              >
+                <div className={`w-10 h-10 rounded-lg ${service.color} flex items-center justify-center text-white shadow-lg`}>
+                  {service.icon}
                 </div>
-                <span className="text-sm text-muted-foreground uppercase tracking-widest font-semibold">{stat.label}</span>
+                <div>
+                  <h3 className="font-headline font-bold text-lg">{service.name}</h3>
+                  <p className="text-sm text-muted-foreground mt-1">{service.desc}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -135,18 +165,15 @@ export default function LandingPage() {
       </section>
 
       {/* Product Showcase */}
-      <section id="products" className="py-24 px-6 relative bg-white/50">
+      <section id="products" className="py-24 px-6 bg-slate-50/50">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-4">
-              <h2 className="text-4xl md:text-5xl font-headline font-bold">Cloud solutions for <span className="text-primary">every scale</span>.</h2>
+              <h2 className="text-4xl md:text-5xl font-headline font-bold">Scalable <span className="text-primary">Core Products</span>.</h2>
               <p className="text-muted-foreground text-lg max-w-xl">
-                From simple web apps to complex global data mesh architectures, our platform provides the tools you need.
+                Rock-solid infrastructure building blocks for your global presence.
               </p>
             </div>
-            <Button variant="link" className="text-primary gap-2 p-0 h-auto text-lg font-headline group">
-              View all products <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -158,7 +185,7 @@ export default function LandingPage() {
                     alt={product.title}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    data-ai-hint="cloud technology"
+                    data-ai-hint="technology server"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
                 </div>
@@ -167,19 +194,9 @@ export default function LandingPage() {
                   <CardTitle className="text-2xl font-headline">{product.title}</CardTitle>
                   <CardDescription className="text-base">{product.description}</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex flex-col gap-2">
-                    {product.features.map((feature, j) => (
-                      <div key={j} className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                        {feature}
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
                 <CardFooter className="flex justify-between items-center border-t border-black/5 pt-6">
                   <span className="font-headline font-bold text-lg">{product.price}</span>
-                  <Button variant="secondary" size="sm">Learn More</Button>
+                  <Button variant="secondary" size="sm">Details</Button>
                 </CardFooter>
               </Card>
             ))}
@@ -187,126 +204,37 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section id="testimonials" className="py-24 px-6 bg-slate-50">
-        <div className="max-w-7xl mx-auto space-y-16">
-          <div className="text-center space-y-4">
-            <h2 className="text-4xl md:text-5xl font-headline font-bold">What Industry Leaders Say</h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Join thousands of enterprises already scaling their business with VitelGlobal infrastructure.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((t, i) => (
-              <div key={i} className="glass-card p-8 rounded-2xl flex flex-col justify-between space-y-8">
-                <div className="space-y-4">
-                  <div className="h-10 relative w-32 grayscale hover:grayscale-0 transition-all opacity-60">
-                    <Image src={t.logo || ''} alt="logo" fill className="object-contain" />
-                  </div>
-                  <p className="text-lg italic text-foreground/90">&quot;{t.quote}&quot;</p>
-                </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center font-headline font-bold text-primary">
-                    {t.author[0]}
-                  </div>
-                  <div>
-                    <div className="font-headline font-bold">{t.author}</div>
-                    <div className="text-sm text-muted-foreground">{t.role}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Consultation CTA */}
-      <section id="consultation" className="py-32 px-6 relative">
-        <div className="absolute inset-0 -z-10 hero-gradient" />
+      {/* Consultation */}
+      <section id="consultation" className="py-32 px-6">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="space-y-8">
             <h2 className="text-5xl md:text-6xl font-headline font-bold leading-tight">
-              Ready to architect <br />your <span className="text-primary">future cloud?</span>
+              Ready to <span className="text-primary">Connect?</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-lg">
-              Our cloud architects are ready to help you build a high-performance, cost-effective infrastructure tailored to your enterprise needs.
+              Get in touch with our solutions team to tailor a cloud strategy that fits your unique enterprise requirements.
             </p>
-            <div className="space-y-6">
-              {[
-                { title: 'Free Migration Assessment', desc: 'Detailed report on your current stack and migration path.' },
-                { title: 'Customized Pricing Models', desc: 'Volume discounts and enterprise agreements for large scales.' },
-                { title: '24/7 Dedicated Support', desc: 'Direct access to senior cloud engineers at any time.' },
-              ].map((item, i) => (
-                <div key={i} className="flex gap-4">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                    <Layers className="text-primary w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-headline font-bold text-lg">{item.title}</h4>
-                    <p className="text-muted-foreground">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
-
           <ConsultationForm />
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-6 border-t border-black/5 bg-background">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
-          <div className="space-y-4 max-w-sm">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                <Cloud className="text-primary-foreground w-5 h-5" />
-              </div>
-              <span className="text-xl font-headline font-bold tracking-tight text-foreground">VitelGlobal</span>
+      <footer className="py-12 px-6 border-t border-black/5 bg-white">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+              <Cloud className="text-primary-foreground w-5 h-5" />
             </div>
-            <p className="text-muted-foreground text-sm">
-              The world's most innovative cloud provider. Built for developers, trusted by enterprises. 
-              Deploy, scale, and manage global infrastructure with ease.
-            </p>
+            <span className="text-xl font-headline font-bold tracking-tight text-foreground">VitelGlobal</span>
           </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-12">
-            <div className="space-y-4">
-              <h5 className="font-headline font-bold uppercase text-xs tracking-widest text-primary">Products</h5>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#" className="hover:text-foreground">Compute</a></li>
-                <li><a href="#" className="hover:text-foreground">Storage</a></li>
-                <li><a href="#" className="hover:text-foreground">Databases</a></li>
-                <li><a href="#" className="hover:text-foreground">Networking</a></li>
-              </ul>
-            </div>
-            <div className="space-y-4">
-              <h5 className="font-headline font-bold uppercase text-xs tracking-widest text-primary">Company</h5>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#" className="hover:text-foreground">About Us</a></li>
-                <li><a href="#" className="hover:text-foreground">Careers</a></li>
-                <li><a href="#" className="hover:text-foreground">Security</a></li>
-                <li><a href="#" className="hover:text-foreground">Privacy</a></li>
-              </ul>
-            </div>
-            <div className="space-y-4">
-              <h5 className="font-headline font-bold uppercase text-xs tracking-widest text-primary">Support</h5>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#" className="hover:text-foreground">Documentation</a></li>
-                <li><a href="#" className="hover:text-foreground">API Status</a></li>
-                <li><a href="#" className="hover:text-foreground">Help Center</a></li>
-                <li><a href="#" className="hover:text-foreground">Contact Sales</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div className="max-w-7xl mx-auto pt-12 mt-12 border-t border-black/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
-          <p>© 2024 VitelGlobal Systems Inc. All rights reserved.</p>
-          <div className="flex gap-8">
-            <a href="#" className="hover:text-foreground">Terms of Service</a>
-            <a href="#" className="hover:text-foreground">Privacy Policy</a>
-            <a href="#" className="hover:text-foreground">Cookie Settings</a>
+          <p className="text-muted-foreground text-sm italic">
+            Empowering the global enterprise with unified cloud intelligence.
+          </p>
+          <div className="flex gap-8 text-sm text-muted-foreground">
+            <a href="#" className="hover:text-primary transition-colors">Documentation</a>
+            <a href="#" className="hover:text-primary transition-colors">Privacy</a>
+            <a href="#" className="hover:text-primary transition-colors">Terms</a>
           </div>
         </div>
       </footer>
